@@ -13,6 +13,7 @@ export function Tabs(props) {
               : todos.filter((val) => val.complete).length;
         return (
           <button
+            onClick={() => setSelectedTab(tab)}
             key={tabIndex}
             className={
               "tab-button " + (tab === selectedTab ? "tab-selected" : " ")
@@ -24,6 +25,7 @@ export function Tabs(props) {
           </button>
         );
       })}
+      <hr/>
     </nav>
   );
 }

@@ -9,7 +9,7 @@ export function TodoInput(props) {
         onChange={(e) => {
           setInputValue(e.target.value);
         }}
-        splaceholder="Add task"
+        placeholder="Add task"
       />
       <button
         onClick={() => {

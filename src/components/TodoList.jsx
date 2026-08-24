@@ -1,8 +1,9 @@
 import { TodoCard } from "./TodoCard";
 
 export function TodoList(props) {
-  const { todos } = props;
-  const tab = "All";
+  const { todos, selectedTab, handleCompleteTodo, handleDeleteTodo  } = props;
+  const tab = selectedTab;
+  
   const filteredTodosList =
     tab === "All"
       ? todos
@@ -13,7 +14,8 @@ export function TodoList(props) {
   return (
     <>
       {filteredTodosList.map((todo, todoIndex) => {
-        return <TodoCard key={todoIndex} todo={todo} />;
+        return <TodoCard key={todoIndex} 
+        todoIndex={todos.findIndex(val => val.input == todo.input)} todo={todo} {...props} />;
       })}
     </>
   );
