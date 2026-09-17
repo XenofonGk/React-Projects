@@ -28,7 +28,10 @@ npm run preview
 
 ```
 src/
+  main.jsx             # entry point
   App.jsx              # state and the todo CRUD logic
+  index.css            # layout and app-specific styles
+  fanta.css            # vendored base styles (see Credits)
   components/
     Header.jsx         # "You have N open tasks" banner
     Tabs.jsx            # All / Open / Completed filter
@@ -39,6 +42,10 @@ src/
 
 State lives in `App.jsx` and is passed down as props — there's no state management library here, on purpose, since the app doesn't need one.
 
+## Credits
+
+`src/fanta.css` is [Fanta.css](https://github.com/jamezmca/fantacss) by jamezmca (MIT), used as-is for base styling. `src/index.css` is my own, on top of it.
+
 ## Notes
 
-This is a learning project, not a production app — there's no test suite, and the styling is a single hand-written stylesheet rather than a component library.
+This is a learning project, not a production app — there's no test suite.
