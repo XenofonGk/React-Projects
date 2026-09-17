@@ -17,6 +17,7 @@ export function TodoInput(props) {
             return;
           }
           handleAddTodo(inputValue);
+          setInputValue("");
         }}
       >
         {" "}

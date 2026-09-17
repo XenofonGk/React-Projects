@@ -1,7 +1,7 @@
 import { TodoCard } from "./TodoCard";
 
 export function TodoList(props) {
-  const { todos, selectedTab, handleCompleteTodo, handleDeleteTodo  } = props;
+  const { todos, selectedTab } = props;
   const tab = selectedTab;
   
   const filteredTodosList =

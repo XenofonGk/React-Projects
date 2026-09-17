@@ -1,15 +1,18 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Header } from "./components/Header";
 import { Tabs } from "./components/Tabs";
 import { TodoInput } from "./components/TodoInput";
 import { TodoList } from "./components/TodoList";
 
+const DEFAULT_TODOS = [{ input: "Hello! Add your first todo!", complete: true }];
+
+function loadTodos() {
+  const saved = localStorage.getItem("todo-app");
+  return saved ? JSON.parse(saved).todos : DEFAULT_TODOS;
+}
+
 function App() {
-
-
-  const [todos, setTodos] = useState([
-    { input: "Hello! Add your first todo!", complete: true },
-  ]);
+  const [todos, setTodos] = useState(loadTodos);
   const [selectedTab, setSelectedTab] = useState("Open");
 
   function handleAddTodo(newTodo) {
@@ -43,12 +46,6 @@ function App() {
     localStorage.setItem('todo-app', JSON.stringify({ todos: currentTodos }))
     
   }
-
-  useEffect(() => {
-    if (!localStorage || !localStorage.getItem('todo-app')) {return} 
-      let db = JSON.parse(localStorage.getItem('todo-app'))
-      setTodos(db.todos)
-  }, []);
 
   return (
     <>

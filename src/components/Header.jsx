@@ -1,12 +1,11 @@
 export function Header(props) {
   const { todos } = props;
-  const todosLenght = todos.length;
-  const isTasksPlural = todos.length != 1;
-  const taskOrTasks = isTasksPlural ? "tasks" : "task";
+  const openCount = todos.filter((todo) => !todo.complete).length;
+  const taskOrTasks = openCount === 1 ? "task" : "tasks";
   return (
     <header>
       <h1 className="text-gradient">
-        You have {todosLenght} open {taskOrTasks}.
+        You have {openCount} open {taskOrTasks}.
       </h1>
     </header>
   );
