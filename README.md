@@ -1,16 +1,44 @@
-# React + Vite
+# React Todo App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A todo list app built with React and Vite. This was one of my first React projects, put together to get comfortable with component state, props, and the render cycle after coming from more backend-heavy work.
 
-Currently, two official plugins are available:
+Live at [xenofongk.github.io/React-Projects](https://xenofongk.github.io/React-Projects/), deployed automatically on every push to `main` via GitHub Actions.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## What it does
 
-## React Compiler
+- Add, complete, and delete tasks.
+- Filter by All / Open / Completed, with a live count on each tab.
+- Tasks persist in `localStorage`, so your list survives a page reload.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Running it locally
 
-## Expanding the ESLint configuration
+```bash
+npm install
+npm run dev
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+To check the production build:
+
+```bash
+npm run build
+npm run preview
+```
+
+## Structure
+
+```
+src/
+  App.jsx              # state and the todo CRUD logic
+  components/
+    Header.jsx         # "You have N open tasks" banner
+    Tabs.jsx            # All / Open / Completed filter
+    TodoInput.jsx       # add-task input
+    TodoList.jsx        # filters todos for the active tab
+    TodoCard.jsx        # single todo row (done/delete buttons)
+```
+
+State lives in `App.jsx` and is passed down as props — there's no state management library here, on purpose, since the app doesn't need one.
+
+## Notes
+
+This is a learning project, not a production app — there's no test suite, and the styling is a single hand-written stylesheet rather than a component library.
